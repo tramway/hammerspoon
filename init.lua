@@ -1,4 +1,4 @@
-local mehModifier = { "alt", "shift", "ctrl" }
+local hyperMod = { "alt", "shift", "ctrl", "cmd" }
 
 -- Optional machine-local extensions (git-ignored): ~/.hammerspoon/.hammerspoon_extensions.lua
 -- The file may return a table with any of:
@@ -92,7 +92,7 @@ local function bind(key, text, fn)
 		print(("meh+%s rebound: '%s' -> '%s'"):format(k, prev.entry.text, text))
 		prev.hotkey:delete()
 	end
-	local ok, hotkey = pcall(hs.hotkey.bind, mehModifier, k, fn)
+	local ok, hotkey = pcall(hs.hotkey.bind, hyperMod, k, fn)
 	if not ok then
 		print(("Failed to bind meh+%s: %s"):format(k, tostring(hotkey)))
 		return
@@ -138,6 +138,8 @@ local appBindings = {
 	M = "Mail",
 	T = "Microsoft Teams",
 	W = "Windows App",
+	[";"] = "TickTick",
+	Y = "Bear",
 	["1"] = "Safari",
 	["0"] = "0",
 }
@@ -216,7 +218,7 @@ for key, fn in pairs(extTable("hotkeys")) do
 end
 
 if type(extensions.setup) == "function" then
-	local ok, err = pcall(extensions.setup, { mehModifier = mehModifier, describe = describe })
+	local ok, err = pcall(extensions.setup, { mehModifier = hyperMod, describe = describe })
 	if not ok then
 		hs.alert.show("⚠️ Extensions setup error: see console", 2)
 		print("Extensions setup error:", err)
@@ -313,7 +315,7 @@ local letterCount = 0
 for byte = string.byte("a"), string.byte("z") do
 	local letter = string.char(byte)
 	if not taken[letter] and not ignored[letter] then
-		hs.hotkey.bind(mehModifier, letter, function()
+		hs.hotkey.bind(hyperMod, letter, function()
 			activateByFirstLetter(letter)
 		end)
 		letterCount = letterCount + 1
